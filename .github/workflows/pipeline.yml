@@ -1,0 +1,23 @@
+name: CI/CD Pipeline
+
+on: [push]
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Clonar repositorio
+      uses: actions/checkout@v2
+
+    - name: Instalar dependencias
+      run: pip install -r requirements.txt
+
+    - name: Entrenamiento del modelo
+      run: echo "Entrenando modelo..."
+
+    - name: Evaluación del modelo
+      run: echo "Evaluando modelo..."
+
+    - name: Despliegue del modelo
+      run: echo "Desplegando modelo..."
